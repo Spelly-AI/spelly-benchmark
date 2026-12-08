@@ -8,31 +8,37 @@ This repository has everything needed to check the numbers on
 [spelly.ch/docs/benchmark](https://spelly.ch/docs/benchmark): Spelly's answers for all 2,500 test
 recordings, the script that scores them against the raters, and the scripts to run the test again yourself.
 
-## Results (24 November 2026)
+## Results (8 December 2026, scoring version 3.1.2)
 
-All 2,500 test recordings were scored as American English by the same scoring that answers `POST /api/assess`,
-run directly rather than over the network. Two were refused because nothing could be heard in them.
+All 2,500 test recordings were scored as American English by the same scoring that answers `POST /api/assess`
+(every answer names its `scoring_version`), run directly rather than over the network. Two were refused because
+nothing could be heard in them.
 
-**Sound by sound.** A sound counts as flagged when Spelly did not hear it as the expected sound. The raters
-scored each sound 0 to 2: below 1 is wrong, 2 is right.
+**Sound by sound.** A sound counts as flagged when Spelly calls it a sure mistake (`mistake`): less likely said than
+all but 2% of native speakers' sounds in the same language. The raters scored each sound 0 to 2: below 1 is wrong,
+2 is right; sounds scored as accented, in between, are left out.
 
 | | Raters: wrong | Raters: right |
 | --- | --- | --- |
-| Spelly flags it | 1,538 | 3,707 |
-| Spelly accepts it | 393 | 34,745 |
+| Spelly flags it | 1,428 | 1,605 |
+| Spelly accepts it | 503 | 36,847 |
 
-- 79.6% of the wrong sounds are flagged; 9.6% of the right sounds are flagged.
-- F1 0.43. The raters also scored many sounds as "accented" (1); they are left out above.
-  Counting them as errors, 50.3% of Spelly's flags match the raters (F1 0.46).
+- 74.0% of the wrong sounds are flagged; 4.2% of the right sounds are flagged.
+- 47% of Spelly's flags fall on sounds the raters marked wrong.
+- F1 0.58.
+
+**Without a cut-off.** Each sound also gets a `probability` (how likely it was said, 0 to 1). Ranking the sounds by
+1 − probability, a wrong sound ranks above a right one 94.6% of the time (AUC 0.946; a guess: 0.5), with an average
+precision of 0.558 (a guess: 0.048).
 
 **Agreement with the raters' scores (Pearson).**
 
 | Level | |
 | --- | --- |
-| Sound | 0.44 |
-| Word accuracy | 0.41 |
-| Sentence accuracy | 0.53 |
-| Sentence accuracy and speaking rate, equal weight, nothing fitted | 0.61 |
+| Sound (probability) | 0.48 |
+| Word (pronunciation) | 0.46 |
+| Sentence (pronunciation) | 0.58 |
+| Sentence pronunciation and speaking rate, equal weight, nothing fitted | 0.64 |
 
 Speaking rate is the number of expected sounds per second between the first and the last word. Both values
 come from the API's answer. Spelly reports them separately; they are combined here only because the raters'
@@ -43,8 +49,9 @@ sentence score also rewards a smooth, steady pace.
 | Path | What it is |
 | --- | --- |
 | `data/test.jsonl` | The 2,500 test recordings: id, text and the raters' scores for the sentence, each word and each sound |
-| `results/2026-11-24/responses.jsonl.gz` | Spelly's answer for each recording, in the API's format, with the scores and sounds and without the audio clips |
-| `results/2026-11-24/scores.json` | The output of `score.py` for that run |
+| `results/2026-12-08/responses.jsonl.gz` | Spelly's answer for each recording, in the API’s format (scoring version 3.1.2), with the scores and sounds and without the audio clips |
+| `results/2026-12-08/scores.json` | The output of `score.py` for that run |
+| `results/2026-11-24/` | The first published run, in that day's format (flags instead of probabilities); `score.py` as of that date, in this repository's history, scores it |
 | `score.py` | Scores a set of answers against the raters |
 | `run.py` | Sends every recording to the API and saves the answers |
 | `prepare.py` | Downloads speechocean762 and writes the test recordings as WAV files |
@@ -55,7 +62,7 @@ Python 3.10 or newer:
 
 ```bash
 pip install -r requirements.txt
-python score.py results/2026-11-24/responses.jsonl.gz
+python score.py results/2026-12-08/responses.jsonl.gz
 ```
 
 ## Running it again
@@ -87,8 +94,8 @@ A flap counts as a t or d, and a glottal stop as a t, as American English says t
 
 - One language and one group of learners: English, read by speakers of Mandarin.
 - Read sentences, not free speech.
-- The raters are the reference. Where they let a missing sound pass, a correct flag by Spelly counts as a
-  false alarm.
+- The raters are the reference. Where they let a missing sound pass, Spelly's low probability for it counts
+  against Spelly.
 
 ## Sources
 
