@@ -1,0 +1,30 @@
+{
+ "scoring_version": "3.1.3",
+ "recordings": 2500,
+ "refused": 2,
+ "word_count_differs": 0,
+ "mistakes_found": {
+  "flagged_wrong": 1367,
+  "flagged_right": 1257,
+  "accepted_wrong": 564,
+  "accepted_right": 37195,
+  "wrong_flagged": 0.7079,
+  "right_flagged": 0.0327,
+  "flags_real": 0.521,
+  "f1": 0.6002
+ },
+ "errors": {
+  "wrong": 1931,
+  "right": 38452,
+  "auc": 0.9455,
+  "average_precision": 0.5579
+ },
+ "pearson": {
+  "sound": 0.4821,
+  "word": 0.4374,
+  "sentence_vs_accuracy": 0.5642,
+  "sentence_vs_total": 0.5848,
+  "sentence_with_speaking_rate_vs_accuracy": 0.628,
+  "sentence_with_speaking_rate_vs_total": 0.6546
+ }
+}

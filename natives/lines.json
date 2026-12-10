@@ -1,0 +1,58 @@
+{
+ "ca-ES": {
+  "sound_below": 0.38,
+  "word_missing_below": 9.56,
+  "recording_green_from": 86.2,
+  "recording_red_below": 62.8,
+  "long_pause_above_s": 0.772,
+  "too_slow_below_sounds_per_s": 6.37
+ },
+ "de-DE": {
+  "sound_below": 0.217,
+  "word_missing_below": 31.2,
+  "recording_green_from": 83.0,
+  "recording_red_below": 63.9,
+  "long_pause_above_s": 0.769,
+  "too_slow_below_sounds_per_s": 7.06
+ },
+ "en-GB": {
+  "sound_below": 0.0221,
+  "word_missing_below": 1.94,
+  "recording_green_from": 70.7,
+  "recording_red_below": 46.7,
+  "long_pause_above_s": 0.848,
+  "too_slow_below_sounds_per_s": 6.9
+ },
+ "en-US": {
+  "sound_below": 0.0325,
+  "word_missing_below": 0.754,
+  "recording_green_from": 73.7,
+  "recording_red_below": 35.4,
+  "long_pause_above_s": 1.11,
+  "too_slow_below_sounds_per_s": 6.2
+ },
+ "es-ES": {
+  "sound_below": 0.319,
+  "word_missing_below": 8.37,
+  "recording_green_from": 83.9,
+  "recording_red_below": 42.7,
+  "long_pause_above_s": 0.751,
+  "too_slow_below_sounds_per_s": 8.09
+ },
+ "fr-FR": {
+  "sound_below": 0.351,
+  "word_missing_below": 17.4,
+  "recording_green_from": 85.1,
+  "recording_red_below": 63.9,
+  "long_pause_above_s": 0.911,
+  "too_slow_below_sounds_per_s": 6.28
+ },
+ "it-IT": {
+  "sound_below": 0.267,
+  "word_missing_below": 4.38,
+  "recording_green_from": 85.4,
+  "recording_red_below": 35.2,
+  "long_pause_above_s": 0.767,
+  "too_slow_below_sounds_per_s": 7.28
+ }
+}

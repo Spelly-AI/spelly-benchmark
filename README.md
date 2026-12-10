@@ -8,7 +8,7 @@ This repository has everything needed to check the numbers on
 [spelly.ch/docs/benchmark](https://spelly.ch/docs/benchmark): Spelly's answers for all 2,500 test
 recordings, the script that scores them against the raters, and the scripts to run the test again yourself.
 
-## Results (8 December 2026, scoring version 3.1.2)
+## Results (10 December 2026, scoring version 3.1.3)
 
 All 2,500 test recordings were scored as American English by the same scoring that answers `POST /api/assess`
 (every answer names its `scoring_version`), run directly rather than over the network. Two were refused because
@@ -20,12 +20,12 @@ all but 2% of native speakers' sounds in the same language. The raters scored ea
 
 | | Raters: wrong | Raters: right |
 | --- | --- | --- |
-| Spelly flags it | 1,428 | 1,605 |
-| Spelly accepts it | 503 | 36,847 |
+| Spelly flags it | 1,367 | 1,257 |
+| Spelly accepts it | 564 | 37,195 |
 
-- 74.0% of the wrong sounds are flagged; 4.2% of the right sounds are flagged.
-- 47% of Spelly's flags fall on sounds the raters marked wrong.
-- F1 0.58.
+- 70.8% of the wrong sounds are flagged; 3.3% of the right sounds are flagged.
+- 52% of Spelly's flags fall on sounds the raters marked wrong.
+- F1 0.60.
 
 **Without a cut-off.** Each sound also gets a `probability` (how likely it was said, 0 to 1). Ranking the sounds by
 1 − probability, a wrong sound ranks above a right one 94.6% of the time (AUC 0.946; a guess: 0.5), with an average
@@ -36,9 +36,9 @@ precision of 0.558 (a guess: 0.048).
 | Level | |
 | --- | --- |
 | Sound (probability) | 0.48 |
-| Word (pronunciation) | 0.46 |
-| Sentence (pronunciation) | 0.58 |
-| Sentence pronunciation and speaking rate, equal weight, nothing fitted | 0.64 |
+| Word (pronunciation) | 0.44 |
+| Sentence (pronunciation) | 0.56 |
+| Sentence pronunciation and speaking rate, equal weight, nothing fitted | 0.63 |
 
 Speaking rate is the number of expected sounds per second between the first and the last word. Both values
 come from the API's answer. Spelly reports them separately; they are combined here only because the raters'
@@ -49,11 +49,13 @@ sentence score also rewards a smooth, steady pace.
 | Path | What it is |
 | --- | --- |
 | `data/test.jsonl` | The 2,500 test recordings: id, text and the raters' scores for the sentence, each word and each sound |
-| `results/2026-12-08/responses.jsonl.gz` | Spelly's answer for each recording, in the API’s format (scoring version 3.1.2), with the scores and sounds and without the audio clips |
-| `results/2026-12-08/scores.json` | The output of `score.py` for that run |
+| `results/2026-12-10/responses.jsonl.gz` | Spelly's answer for each recording, in the API’s format (scoring version 3.1.3), with the scores and sounds and without the audio clips |
+| `results/2026-12-10/scores.json` | The output of `score.py` for that run |
+| `results/2026-12-08/` | The run of scoring version 3.1.2, in the same format |
 | `results/2026-11-24/` | The first published run, in that day's format (flags instead of probabilities); `score.py` as of that date, in this repository's history, scores it |
 | `score.py` | Scores a set of answers against the raters |
 | `run.py` | Sends every recording to the API and saves the answers |
+| `natives/` | The native recordings behind every natives' line (sound, word, recording colour, pause, rate), and the lines themselves (see `natives/README.md`) |
 | `prepare.py` | Downloads speechocean762 and writes the test recordings as WAV files |
 
 ## Checking the published numbers
@@ -62,7 +64,7 @@ Python 3.10 or newer:
 
 ```bash
 pip install -r requirements.txt
-python score.py results/2026-12-08/responses.jsonl.gz
+python score.py results/2026-12-10/responses.jsonl.gz
 ```
 
 ## Running it again
