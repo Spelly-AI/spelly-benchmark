@@ -8,11 +8,16 @@ Every line Spelly sets by native speakers comes from the recordings listed here,
   between (a level check passes with an average in the green and no sentence in the red);
 - a **pause** inside a phrase is long above what 99.5% of natives stay under, and a recording is **too slow** below
   the rate 99.5% of natives reach.
+- a recording is **mostly breath or noise** (warning `breath_or_noise`) when its harmonics-to-noise ratio, measured on
+  the audio that is scored, is under what 99.9% of natives reach, all varieties together.
+- a recording is **saturated** (warning `saturated`, too loud and distorted) when its speech is both louder and more
+  squashed than all but 1.82% of natives on each measure (mean level in dBFS; median peak-to-RMS of its 20 ms frames,
+  in dB), so that 0.5% of natives are beyond both, all varieties together.
 
 | File | What it holds |
 |---|---|
 | `recordings.tsv` | Every native recording used: its variety, its Common Voice clip name, the release it comes from and its half (`set` or `check`) |
-| `lines.json` | Every line per variety: `sound_below` (a sound's probability, 0 to 1), `word_missing_below` and `recording_green_from` / `recording_red_below` (pronunciation, 0 to 100), `long_pause_above_s` (seconds), `too_slow_below_sounds_per_s` |
+| `lines.json` | Every line per variety: `sound_below` (a sound's probability, 0 to 1), `word_missing_below` and `recording_green_from` / `recording_red_below` (pronunciation, 0 to 100), `long_pause_above_s` (seconds), `too_slow_below_sounds_per_s`; and lines for every variety: `breath_or_noise_below_hnr_db` (dB), `saturated_speech_above_dbfs` with `saturated_frame_crest_below_db` (both together) |
 
 ## Where the recordings come from
 
@@ -61,6 +66,11 @@ the `set` half and checked on the `check` half, whose recordings fall under them
 | `es-ES` | 2.01% | 5.0% | 0.36% | 0.55% | 0.59% | 0.65% |
 | `fr-FR` | 2.00% | 4.8% | 0.39% | 0.63% | 0.73% | 1.09% |
 | `it-IT` | 1.76% | 5.1% | 0.32% | 0.47% | 0.25% | 0.13% |
+
+Breath or noise: 21 of the 20,071 recordings fall under its line (ca-ES 6, de-DE 3, en-GB 4, en-US 2, es-ES 1,
+fr-FR 2, it-IT 3).
+Saturated: 101 of the 20,071 recordings are beyond both of its lines (it-IT 29, fr-FR 22, en-GB 19, de-DE 11, en-US 10,
+es-ES 6, ca-ES 4).
 
 ## Limits
 
